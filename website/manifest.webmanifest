@@ -1,0 +1,11 @@
+{
+  "name": "STREETLIFE RL — Форум",
+  "short_name": "STREETLIFE RL",
+  "description": "Мобильный форум сообщества STREETLIFE RL MTA",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#f5f7fb"
+}
