@@ -1,11 +1,11 @@
 # STREETLIFE RL RolePlay starter
 
-MTA 1.6 resource with serial-bound account registration/login, starter cash and bank balances, a cooldown-based work command, deposits, withdrawals and player-to-player transfers.
+MTA 1.6 resource with serial-bound account registration/login, persistent RP characters, starter cash and bank balances, a cooldown-based work command, deposits, withdrawals, player-to-player transfers and local RP chat.
 
 ## Install
-Copy this folder into `mods/deathmatch/resources/[sl]/sl_roleplay/` on the MTA server, then run in server console:
+Back up the server first. Copy this folder into `mods/deathmatch/resources/[sl]/sl_roleplay/` on the MTA server, then run in server console:
 
-```
+```text
 refresh
 start sl_roleplay
 ```
@@ -13,9 +13,15 @@ start sl_roleplay
 ## Commands
 - `/register пароль` — creates an account associated with the player's MTA serial; password length 8–64 characters.
 - `/login пароль` — logs into that serial-bound account.
+- `/character Ivan_Ivanov 25` — create one character; Latin `First_Last` format, age 18–80.
+- `/mychar` — show saved character details.
+- `/me действие` — local action chat within 20 metres.
+- `/do описание` — local scene description within 20 metres.
+- `/b текст` — local out-of-character chat within 20 metres.
 - `/balance` — show cash and bank.
 - `/work` — earn a starter wage (10-minute cooldown).
 - `/deposit сумма` and `/withdraw сумма` — move money between cash and bank.
-- `/pay ID сумма` — transfer cash to another online player.
+- `/pay ID сумма` — transfer cash to another online character.
+- `/slhelp` — show the command list.
 
-Cash and bank values are saved in MTA account data after login. This is a prototype economy, not a finished roleplay gamemode. Before public launch, add a secure password-entry UI, rate limiting, account recovery, admin tooling, anti-cheat validation and database backups. Never share passwords.
+Character, cash and bank values are saved in MTA account data. This is a prototype economy and character system, not a finished roleplay gamemode. Before public launch, add a secure password-entry UI, rate limiting, account recovery, admin tooling, anti-cheat validation and database backups. Never share passwords. The website login is not connected to these MTA accounts.
