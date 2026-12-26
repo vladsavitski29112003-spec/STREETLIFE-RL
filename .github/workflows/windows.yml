@@ -1,0 +1,35 @@
+name: Windows Launcher
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "windows-launcher/**"
+      - ".github/workflows/windows.yml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "windows-launcher/**"
+      - ".github/workflows/windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Publish single-file launcher
+        run: dotnet publish windows-launcher/StreetlifeLauncher.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true
+      - name: Upload Windows launcher
+        uses: actions/upload-artifact@v4
+        with:
+          name: STREETLIFE-RL-Windows-Launcher
+          path: windows-launcher/bin/Release/net8.0-windows/win-x64/publish/
+          retention-days: 14
