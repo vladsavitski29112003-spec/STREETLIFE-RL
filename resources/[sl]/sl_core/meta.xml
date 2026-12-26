@@ -1,0 +1,5 @@
+<meta>
+    <info author="STREETLIFE RL" name="STREETLIFE Core" version="0.1.0" type="script" />
+    <script src="server.lua" type="server" />
+    <script src="client.lua" type="client" />
+</meta>
