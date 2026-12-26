@@ -2,5 +2,8 @@
     <info author="STREETLIFE RL" name="STREETLIFE Roleplay Starter" version="0.2.0" type="script" />
     <script src="server.lua" type="server" />
     <script src="vehicles.lua" type="server" />
+    <script src="factions.lua" type="server" />
+    <script src="jobs.lua" type="server" />
+    <script src="admin.lua" type="server" />
     <script src="client.lua" type="client" />
 </meta>
