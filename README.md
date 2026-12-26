@@ -25,3 +25,12 @@ This repository contains launchers and a minimal MTA resource, not a complete GT
 The website's login and complaint forms are demo UI only. To make accounts, moderation, complaints, live server status and data persistence real, deploy a secure backend and database, configure authentication, storage and moderator roles, and add server-side API endpoints. Do not put database service-role keys or passwords in website JavaScript or the APK. Review `database/schema.sql` before applying it to a new Supabase/PostgreSQL project.
 
 The GitHub Actions Android artifact is a debug-signed test APK, not a Play Store production release. Production release signing requires a private keystore stored in GitHub Actions secrets and a reviewed release workflow.
+
+
+## New RolePlay systems
+
+The `resources/[sl]/sl_roleplay/` resource adds a starter MTA account/economy loop: serial-bound registration/login, cash/bank balances, `/work`, `/deposit`, `/withdraw`, and `/pay`. Install it on the MTA server with `refresh` and `start sl_roleplay`. See its README for details.
+
+The `database/gameplay.sql` file defines a separate PostgreSQL/Supabase starting schema for characters, vehicles and transactions. It is not connected to the MTA resource yet; a trusted server-side API is required before syncing game data.
+
+The Android Actions workflow was adjusted to request explicit SDK packages instead of the deprecated default `tools` package. Check Actions for the next build result.
