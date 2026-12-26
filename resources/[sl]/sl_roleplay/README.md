@@ -23,5 +23,10 @@ start sl_roleplay
 - `/deposit сумма` and `/withdraw сумма` — move money between cash and bank.
 - `/pay ID сумма` — transfer cash to another online character.
 - `/slhelp` — show the command list.
+- `/carshop` — show the starter vehicle catalog and prices.
+- `/buycar ID` — buy a catalog vehicle using cash; garage limit is five.
+- `/cars` — list owned vehicles.
+- `/carspawn номер` — spawn an owned vehicle and enter it.
+- `/carstore` — store the currently spawned personal vehicle.
 
 Character, cash and bank values are saved in MTA account data. This is a prototype economy and character system, not a finished roleplay gamemode. Before public launch, add a secure password-entry UI, rate limiting, account recovery, admin tooling, anti-cheat validation and database backups. Never share passwords. The website login is not connected to these MTA accounts.
