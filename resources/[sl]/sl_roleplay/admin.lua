@@ -1,7 +1,8 @@
 -- STREETLIFE RL administration commands (MTA 1.6)
 local function admin(p)
     local a=getPlayerAccount(p)
-    return a and not isGuestAccount(a) and isObjectInACLGroup("user."..getAccountName(a),aclGetGroup("Admin"))
+    local group=aclGetGroup("Admin")
+    return a and not isGuestAccount(a) and group and isObjectInACLGroup("user."..getAccountName(a),group)
 end
 local function tell(p,s) if isElement(p) then outputChatBox("#FF7777[ADMIN] #FFFFFF"..s,p,255,255,255,true) end end
 local function findPlayer(id)
