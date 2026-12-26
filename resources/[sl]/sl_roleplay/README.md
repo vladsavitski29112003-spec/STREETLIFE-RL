@@ -28,5 +28,13 @@ start sl_roleplay
 - `/cars` — list owned vehicles.
 - `/carspawn номер` — spawn an owned vehicle and enter it.
 - `/carstore` — store the currently spawned personal vehicle.
+- `/jobs` — list civilian jobs.
+- `/job courier|builder|farmer|taxi` — choose a profession.
+- `/jobwork` — complete a paid shift (job-specific cooldown).
+- `/factions` and `/myfaction` — view organizations and your membership.
+- `/f сообщение` — organization chat.
+- `/setfaction ID игрока ID организации ранг` — Admin ACL only; use organization ID `0` to remove membership.
+- `/sladminhelp` — show administrator commands (Admin ACL only).
+- `/slannounce текст`, `/slkick ID причина`, `/slwarn ID причина`, `/slsetcash ID сумма` — administrator tools.
 
 Character, cash and bank values are saved in MTA account data. This is a prototype economy and character system, not a finished roleplay gamemode. Before public launch, add a secure password-entry UI, rate limiting, account recovery, admin tooling, anti-cheat validation and database backups. Never share passwords. The website login is not connected to these MTA accounts.
