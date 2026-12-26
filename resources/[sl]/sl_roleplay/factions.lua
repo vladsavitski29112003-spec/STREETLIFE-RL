@@ -68,7 +68,8 @@ addCommandHandler("f",function(p,_,...)
 end)
 addCommandHandler("setfaction",function(p,_,targetId,factionText,rankText)
     local acc=getPlayerAccount(p)
-    if not acc or isGuestAccount(acc) or not isObjectInACLGroup("user."..getAccountName(acc),aclGetGroup("Admin")) then
+    local adminGroup=aclGetGroup("Admin")
+    if not acc or isGuestAccount(acc) or not adminGroup or not isObjectInACLGroup("user."..getAccountName(acc),adminGroup) then
         notify(p,"Недостаточно прав.") return
     end
     local targetIdNum=tonumber(targetId); local factionId=tonumber(factionText); local rank=tonumber(rankText) or 0
