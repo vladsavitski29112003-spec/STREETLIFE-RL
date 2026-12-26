@@ -1,23 +1,27 @@
-# STREETLIFE RL — Android Launcher
+# STREETLIFE RL — MTA RolePlay
 
-Native Android launcher project for Android 6.0+ (including Android 10).
+Starter project for a community website and launcher targets (Windows + Android), plus a minimal MTA server resource.
 
-## Server
-- Address: `188.127.241.74`
+## Game server
+- IP: `188.127.241.74`
 - Port: `1302`
-- Client target: MTA 1.6
+- Target client: MTA 1.6
 
-## Build APK
-GitHub Actions builds a debug APK automatically on pushes to `main`, pull requests, or manual runs.
+## Website
+Static responsive site lives in `website/`. Enable GitHub Pages in repository Settings → Pages → Build and deployment → GitHub Actions. The `Deploy website to GitHub Pages` workflow publishes it after a push to main or manual run.
 
-1. Open the **Actions** tab.
-2. Select **Android APK**.
-3. Open the latest successful run.
-4. Download the `STREETLIFE-RL-Android-APK` artifact.
+## Windows launcher
+Workflow: Actions → Windows Launcher. Download artifact `STREETLIFE-RL-Windows-Launcher`. It opens the installed MTA client via `mtasa://188.127.241.74:1302`.
 
-For a tagged release, push a tag such as `v1.0.0`; the workflow attaches the APK to a GitHub Release.
+## Android launcher
+Workflow: Actions → Android APK. Download artifact `STREETLIFE-RL-Android-APK`. It opens the server through the `mtasa://` URI handler if a compatible MTA Android client is installed.
 
-## Current scope
-The app provides a native launcher screen and attempts to open the server using the `mtasa://` URI scheme. A compatible MTA Android client must already be installed and register that URI scheme.
+## MTA server resource
+Copy `resources/[sl]/sl_core` into `mods/deathmatch/resources/[sl]/sl_core` on your MTA server, then run `refresh` and `start sl_core` in the server console.
 
-This repository does not include an MTA game client, authentication backend, server status API, or signed in-app updater. Those require the actual client distribution and server-side endpoints. The APK produced by Actions is a debug-signed test build, not a Play Store release.
+## Important scope and requirements
+This repository contains launchers and a minimal MTA resource, not a complete GTA/MTA game client or finished roleplay gamemode. The launchers do not bundle or install MTA. A compatible MTA client must be separately installed and must support the `mtasa://` protocol. Android compatibility depends on the specific MTA Android client build; the official desktop client is not an Android APK.
+
+The website's login and complaint forms are demo UI only. To make accounts, moderation, complaints, live server status and data persistence real, deploy a secure backend and database, configure authentication, storage and moderator roles, and add server-side API endpoints. Do not put database service-role keys or passwords in website JavaScript or the APK. Review `database/schema.sql` before applying it to a new Supabase/PostgreSQL project.
+
+The GitHub Actions Android artifact is a debug-signed test APK, not a Play Store production release. Production release signing requires a private keystore stored in GitHub Actions secrets and a reviewed release workflow.
